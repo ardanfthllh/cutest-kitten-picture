@@ -52,6 +52,7 @@ TABLE_EDGE = (198, 152, 104)
 SAUCER = (244, 214, 190)
 SAUCER_INNER = (252, 232, 212)
 SAUCER_EDGE = (214, 170, 140)
+SHADOW = (196, 146, 96)
 CUP_BACK = (198, 118, 100)
 CUP_FRONT = (216, 138, 118)
 CUP_BAND = (250, 232, 205)
@@ -160,6 +161,11 @@ def draw_background(canvas):
     canvas.fill_circle(92, 88, 36, (255, 228, 164))
     canvas.fill_rect(0, 500, WIDTH - 1, HEIGHT - 1, TABLE)
     canvas.fill_rect(0, 500, WIDTH - 1, 506, TABLE_EDGE)
+
+
+def draw_shadow(canvas):
+    """Soft drop shadow under the saucer, grounding the cup on the table."""
+    canvas.fill_ellipse(320, 556, 178, 26, SHADOW)
 
 
 def draw_saucer(canvas):
@@ -272,6 +278,7 @@ def draw_scene():
     """Assemble the whole picture in draw order."""
     canvas = Canvas(WIDTH, HEIGHT)
     draw_background(canvas)
+    draw_shadow(canvas)
     draw_saucer(canvas)
     draw_cup_back(canvas)
     draw_tail(canvas)
